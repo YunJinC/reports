@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맥미니 · 맥스튜디오 세대별 성능 비교 (2026-12-25)</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--fg:#e8eaf0;--mut:#9aa3b2;--cpu:#4f8cff;--mc:#33c48d;--gpu:#f2a93b;--mini:#7aa7ff;--studio:#c792ea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:20px 14px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 10px}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.verdict li{margin:4px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.btns button{background:#232836;color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btns button.on{background:var(--cpu);border-color:var(--cpu);color:#fff}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:middle}
+th{position:sticky;top:0;background:#1d212b;cursor:pointer;white-space:nowrap}
+th:hover{color:var(--cpu)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;margin-right:4px}
+.tag.mini{background:#22325a;color:var(--mini)}.tag.studio{background:#3a2550;color:var(--studio)}
+.tag.new{background:#1f3d31;color:var(--mc)}
+.bar{height:7px;border-radius:4px;margin-top:3px}
+.chart .row{display:grid;grid-template-columns:190px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.chart .track{background:#232836;border-radius:5px;height:14px;overflow:hidden}
+.chart .fill{height:100%;border-radius:5px}
+@media(max-width:600px){.chart .row{grid-template-columns:120px 1fr 54px;font-size:12px}}
+a{color:var(--cpu)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>맥미니 · 맥스튜디오 세대별 성능 비교</h1>
+<div class="mut">작성 2026-12-25 · 성능: Geekbench 공식 Mac/Metal 차트(Geekbench 7, 당일 조회) · 중고가: 번개장터 당일 매물 제목 기준 · 새 제품 가격: 애플 공식(12/23 조회)</div>
+
+<div class="card verdict">
+<b>한 줄 결론</b>
+<ul>
+<li><b>CPU만 보면</b> 새 <b>맥미니 M6</b>(₩1,499,000부터)가 중고 <b>맥스튜디오 M1 Max</b>(190만~)보다 싱글 1.8배, 멀티 1.5배 빠르고, 멀티는 M1 Ultra와 비슷해요.</li>
+<li><b>중고 맥스튜디오가 이기는 건</b> GPU와 램 용량뿐이에요. M1 Max GPU 104,569점은 M6(88,878)보다 약 18% 높고, 64GB 이상 램도 고를 수 있어요.</li>
+<li><b>서버 용도(Hermes·cca·Claude Code)</b>라면 GPU는 거의 안 써요. 중고 <b>M4 맥미니 16GB</b>(92~110만)나 새 <b>M6 맥미니</b>가 가성비가 가장 좋아요.</li>
+<li>로컬 LLM처럼 <b>큰 램과 GPU가 필요하면</b> 중고 M1 Max 64GB(300~338만)나 M2 Max 96GB(약 500만)를 보세요.</li>
+</ul>
+</div>
+
+<h2>멀티코어 성능 (CPU 전체)</h2>
+<div class="btns" id="chartBtns">
+<button data-k="mc" class="on">멀티코어</button><button data-k="sc">싱글코어</button><button data-k="gpu">GPU(Metal)</button><button data-k="val">가성비(멀티 ÷ 중고 최저가)</button>
+</div>
+<div class="card chart" id="chart"></div>
+
+<h2>전체 표</h2>
+<div class="btns" id="filt">
+<button data-f="all" class="on">전체</button><button data-f="mini">맥미니만</button><button data-f="studio">맥스튜디오만</button><button data-f="apple">애플실리콘만</button>
+</div>
+<div class="mut">열 제목을 누르면 정렬돼요. 막대는 각 열 최고값 대비 비율이에요.</div>
+<div class="card tbl"><table id="t"><thead><tr>
+<th data-s="name">모델</th><th data-s="year">출시</th><th data-s="cores">CPU/GPU 코어</th>
+<th data-s="sc">싱글</th><th data-s="mc">멀티</th><th data-s="gpu">GPU(Metal)</th>
+<th data-s="ram">최대 램</th><th data-s="price">중고가 (번개장터 12/25)</th><th data-s="val">가성비</th>
+</tr></thead><tbody></tbody></table></div>
+
+<h2>보는 법 · 주의</h2>
+<div class="card">
+<ul>
+<li><b>점수:</b> Geekbench 7 기준(RTX 4060 = GPU 100,000). 두 배 높으면 두 배 빠르다는 뜻이에요. GPU 점수는 칩 이름별 평균이라 같은 칩의 GPU 코어 차이(예: M1 Max 24코어/32코어)는 구분되지 않아요.</li>
+<li><b>중고가:</b> 번개장터 당일 매물 제목에서 읽은 판매 희망가예요. 실제 거래가가 아니고 매물이 적은 모델(M1/M2 Ultra, M3 Ultra)은 1~2건이라 참고만 하세요. 2014·2018 인텔 맥미니와 M2 Pro 맥미니, M5 Max/Ultra 맥스튜디오는 중고 매물을 못 찾았거나 검색하지 않았어요.</li>
+<li><b>가성비:</b> 멀티코어 점수 ÷ 중고 최저가(만 원). 새 제품은 애플 공식 시작가로 계산했어요.</li>
+<li><b>최대 램:</b> 애플 실리콘은 램이 납땜돼 살 때 정해져요. M5·M6 세대의 최대 램은 확인하지 못했어요. 2018 인텔 맥미니만 램 슬롯이 있어요(최대 64GB).</li>
+<li><b>인텔 맥미니(2014·2018):</b> 최신 macOS 지원이 끝났거나 곧 끝나요. ego 브라우저·Claude Code 같은 최신 앱은 애플 실리콘 기준으로 보세요.</li>
+</ul>
+<div class="mut">출처: <a href="https://browser.geekbench.com/mac-benchmarks">Geekbench Mac Benchmarks</a> · <a href="https://browser.geekbench.com/metal-benchmarks">Geekbench Metal Benchmarks</a> · <a href="https://m.bunjang.co.kr/search/products?q=%EB%A7%A5%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4">번개장터 맥스튜디오</a> · <a href="https://m.bunjang.co.kr/search/products?q=%EB%A7%A5%EB%AF%B8%EB%8B%88">번개장터 맥미니</a> · <a href="https://www.apple.com/kr/shop/buy-mac">애플 공식 스토어</a></div>
+</div>
+
+<script>
+// p: 가성비 계산용 가격(만원), pt: 표시용 가격 텍스트
+const D=[
+{name:"맥미니 (2014) i5",fam:"mini",year:2014,cores:"2코어",sc:824,mc:1653,gpu:4230,ram:16,ramT:"16GB(납땜)",p:null,pt:"검색 안 함",intel:1},
+{name:"맥미니 (2018) i7",fam:"mini",year:2018,cores:"6코어",sc:1396,mc:5424,gpu:6525,ram:64,ramT:"64GB(슬롯)",p:null,pt:"검색 안 함",intel:1},
+{name:"맥미니 M1",fam:"mini",year:2020,cores:"8 / 8",sc:2191,mc:8553,gpu:27102,ram:16,ramT:"16GB",p:47,pt:"8/256 47~52만 · 16GB 80~95만"},
+{name:"맥미니 M2",fam:"mini",year:2023,cores:"8 / 10",sc:2407,mc:9844,gpu:40145,ram:24,ramT:"24GB",p:49,pt:"8/256 49~65만 · 16/1TB 110만"},
+{name:"맥미니 M2 Pro (12코어)",fam:"mini",year:2023,cores:"12 / 19",sc:2427,mc:16715,gpu:76480,ram:32,ramT:"32GB",p:null,pt:"매물 못 찾음"},
+{name:"맥미니 M4",fam:"mini",year:2024,cores:"10 / 10",sc:3285,mc:15297,gpu:51707,ram:32,ramT:"32GB",p:92,pt:"16/256 92~110만 · 16/512 120~150만 · 24~32GB 175~215만"},
+{name:"맥미니 M4 Pro (12코어)",fam:"mini",year:2024,cores:"12 / 16",sc:3327,mc:21928,gpu:108191,ram:64,ramT:"64GB",p:150,pt:"24/512 150~225만 · 64GB/1TB 430만"},
+{name:"맥미니 M4 Pro (14코어)",fam:"mini",year:2024,cores:"14 / 20",sc:3306,mc:24749,gpu:108191,ram:64,ramT:"64GB",p:210,pt:"24/512 210~225만"},
+{name:"맥미니 M5 Pro (18코어)",fam:"mini",year:2026,cores:"18 / 20",sc:3668,mc:33484,gpu:131188,ram:null,ramT:"미확인",p:299,pt:"새 제품 ₩2,990,000부터 · 미개봉 중고 249~257만(24/512)",isNew:1},
+{name:"맥미니 M6",fam:"mini",year:2026,cores:"12 / 12",sc:4009,mc:21857,gpu:88878,ram:null,ramT:"미확인(32GB 구성 있음)",p:150,pt:"새 제품 ₩1,499,000부터 · 32/512 ₩2,519,000(교육 ₩2,315,000)",isNew:1},
+{name:"맥스튜디오 M1 Max",fam:"studio",year:2022,cores:"10 / 24~32",sc:2233,mc:14348,gpu:104569,ram:64,ramT:"64GB",p:190,pt:"32/512 190~230만 · 32/1TB 195~245만 · 64GB 300~338만"},
+{name:"맥스튜디오 M1 Ultra",fam:"studio",year:2022,cores:"20 / 48~64",sc:2226,mc:23623,gpu:146329,ram:128,ramT:"128GB",p:470,pt:"64/2TB 470만 (1건)"},
+{name:"맥스튜디오 M2 Max",fam:"studio",year:2023,cores:"12 / 30~38",sc:2556,mc:17348,gpu:130875,ram:96,ramT:"96GB",p:240,pt:"32GB 240~290만 · 96GB 500만"},
+{name:"맥스튜디오 M2 Ultra",fam:"studio",year:2023,cores:"24 / 60~76",sc:2562,mc:28347,gpu:200917,ram:192,ramT:"192GB",p:500,pt:"64GB 500만 (1건)"},
+{name:"맥스튜디오 M4 Max (14코어)",fam:"studio",year:2025,cores:"14 / 32",sc:3494,mc:25802,gpu:191591,ram:36,ramT:"36GB",p:330,pt:"36/512 330만 · 36/1TB 388만"},
+{name:"맥스튜디오 M4 Max (16코어)",fam:"studio",year:2025,cores:"16 / 40",sc:3505,mc:29155,gpu:191591,ram:128,ramT:"128GB",p:400,pt:"48~64GB 400~500만"},
+{name:"맥스튜디오 M3 Ultra (28코어)",fam:"studio",year:2025,cores:"28 / 60",sc:2922,mc:35285,gpu:231317,ram:512,ramT:"512GB",p:null,pt:"매물 못 찾음"},
+{name:"맥스튜디오 M3 Ultra (32코어)",fam:"studio",year:2025,cores:"32 / 80",sc:2919,mc:39012,gpu:231317,ram:512,ramT:"512GB",p:1200,pt:"96GB/2TB 1,200만 (1건)"},
+{name:"맥스튜디오 M5 Max",fam:"studio",year:2026,cores:"18 / 32~40",sc:3733,mc:34951,gpu:226418,ram:null,ramT:"미확인(36GB 기본)",p:429,pt:"새 제품 ₩4,290,000부터 (36/512)",isNew:1},
+{name:"맥스튜디오 M5 Ultra (36코어)",fam:"studio",year:2026,cores:"36 / 80",sc:3728,mc:51812,gpu:329693,ram:null,ramT:"미확인",p:null,pt:"가격 확인 안 함",isNew:1}
+];
+D.forEach(d=>d.val=d.p?Math.round(d.mc/d.p):null);
+const max={};["sc","mc","gpu","val","ram"].forEach(k=>max[k]=Math.max(...D.map(d=>d[k]||0)));
+const col={sc:"var(--cpu)",mc:"var(--mc)",gpu:"var(--gpu)",val:"#e06c9f"};
+const fmt=n=>n==null?"—":n.toLocaleString("ko-KR");
+let sortK="mc",sortDir=-1,filt="all";
+function tag(d){return `<span class="tag ${d.fam}">${d.fam=="mini"?"미니":"스튜디오"}</span>${d.isNew?'<span class="tag new">새 제품</span>':''}`}
+function bar(d,k){return d[k]==null?"":`<div class="bar" style="width:${Math.max(3,d[k]/max[k]*100)}%;background:${col[k]}"></div>`}
+function rows(){
+  let a=D.filter(d=>filt=="all"||(filt=="apple"?!d.intel:d.fam==filt));
+  a.sort((x,y)=>{let p=x[sortK],q=y[sortK];if(sortK=="price"){p=x.p;q=y.p}if(sortK=="cores"){p=parseInt(x.cores);q=parseInt(y.cores)}
+    if(p==null)return 1;if(q==null)return -1;return (p>q?1:p<q?-1:0)*sortDir});
+  document.querySelector("#t tbody").innerHTML=a.map(d=>`<tr>
+  <td>${tag(d)}<b>${d.name}</b></td><td>${d.year}</td><td>${d.cores}</td>
+  <td class="n">${fmt(d.sc)}${bar(d,"sc")}</td><td class="n">${fmt(d.mc)}${bar(d,"mc")}</td><td class="n">${fmt(d.gpu)}${bar(d,"gpu")}</td>
+  <td>${d.ramT}</td><td>${d.pt}</td><td class="n">${fmt(d.val)}${bar(d,"val")}</td></tr>`).join("");
+}
+function chart(k){
+  const a=D.filter(d=>d[k]!=null).sort((x,y)=>y[k]-x[k]);
+  document.getElementById("chart").innerHTML=a.map(d=>`<div class="row"><div>${d.fam=="mini"?"🟦":"🟪"} ${d.name}</div>
+  <div class="track"><div class="fill" style="width:${d[k]/max[k]*100}%;background:${col[k]}"></div></div><div style="text-align:right">${fmt(d[k])}</div></div>`).join("")
+  + (k=="val"?'<div class="mut" style="margin-top:8px">멀티코어 점수 ÷ 중고 최저가(만 원). 새 제품은 애플 시작가 기준. 가격을 모르는 모델은 빠져 있어요.</div>':'');
+  document.querySelector("h2").textContent={mc:"멀티코어 성능 (CPU 전체)",sc:"싱글코어 성능 (체감 반응 속도)",gpu:"GPU 성능 (Metal)",val:"가성비 (멀티코어 ÷ 중고 최저가)"}[k];
+}
+document.querySelectorAll("#chartBtns button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#chartBtns button").forEach(x=>x.classList.remove("on"));b.classList.add("on");chart(b.dataset.k)});
+document.querySelectorAll("#filt button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#filt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");filt=b.dataset.f;rows()});
+document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.s;if(sortK==k)sortDir*=-1;else{sortK=k;sortDir=(k=="name")?1:-1}rows()});
+chart("mc");rows();
+</script>
+</div></body></html>
