@@ -1,125 +1,80 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>서버용 PC 조사 총정리 (2026-12-26)</title>
-<style>
-body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;background:#f5f6f8;color:#1d2330;line-height:1.55}
-main{max-width:980px;margin:auto;padding:16px}
-h1{font-size:1.5rem;margin:.4em 0}h2{font-size:1.2rem;margin:1.6em 0 .5em;border-left:5px solid #3b6cf6;padding-left:8px}
-.card{background:#fff;border-radius:12px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 3px #0001}
-.verdict{background:#16224a;color:#fff}.verdict b{color:#ffd76a}
-table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}
-th,td{border-bottom:1px solid #e4e7ee;padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#eef1f8}.wrap{overflow-x:auto;border-radius:10px;box-shadow:0 1px 3px #0001}
-.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:10px;background:#e8eefc;color:#2a4fc0;margin-right:4px}
-.good{background:#e3f6e8;color:#1c7a39}.warn{background:#fff1dc;color:#a8620a}.bad{background:#fde5e5;color:#b42323}
-.small{font-size:.85rem;color:#5a6275}a{color:#2a5bd7;word-break:break-all}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.grid .card{margin:0}
-</style></head><body><main>
-<h1>서버용 PC 조사 총정리</h1>
-<p class="small">용도: Hermes · cca · Claude Code 서버 (로컬 LLM 가능성 있음) · 예산 300만 원 이하 · 조사 기간 2026-12-21 ~ 12-26 · 가격은 조사 당일 기준이며 바뀔 수 있습니다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서버용 미니PC 비교 — 같은 기준 (2026-12-26)</title>
+<style>body{font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;max-width:1000px;margin:0 auto;padding:16px;line-height:1.6;color:#222}
+h1{font-size:1.5em}h2{margin-top:1.8em;border-bottom:2px solid #333;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:.88em;margin:8px 0}td,th{border:1px solid #ccc;padding:5px 7px;vertical-align:top}th{background:#f0f0f0}
+tr.hl td{background:#fff7d6}.box{background:#eef5ff;border-left:5px solid #3b7ddd;padding:10px 14px;margin:12px 0}
+.warn{background:#fff1f0;border-left:5px solid #d9534f;padding:10px 14px;margin:12px 0}.wrap{overflow-x:auto}small{color:#666}</style></head><body>
+<h1>서버용 미니PC 비교 — 같은 기준으로 다시 조사 (2026-12-26)</h1>
+<p>용도: Hermes·cca·Claude Code 서버 (가벼운 로컬 LLM 가능하면 좋음), 예산 300만 원 이하</p>
 
-<div class="card verdict">
-<h2 style="border:0;padding:0;color:#fff;margin-top:.2em">최종 의견 (Hermes)</h2>
-<p><b>1순위 — 서버로만 쓴다면: 32GB 미니PC 완성품 (중고 90만 원 / 새 제품 159만 원)</b><br>
-중고 GEEKOM AE8(라이젠 9 8945HS, 32GB/1TB) 90만 원을 고르세요. 새 제품을 원하면 GEEKOM IT13 32GB 옵션이 159만 원이라, 이 경우엔 2순위(64GB 조립)가 더 쌉니다. Hermes·cca·Claude Code는 실제로 무거운 계산을 클라우드(Claude)가 하므로, 32GB와 8코어 이상 CPU면 충분합니다. 남는 예산 180만 원 이상은 클라우드 LLM 사용료로 쓰는 게 로컬 LLM보다 훨씬 빠르고 쌉니다.</p>
-<p><b>2순위 — 64GB가 꼭 필요하다면: DDR4 미니PC + 32GB×2 직접 장착 (약 130~160만 원)</b><br>
-DDR5 램 값이 많이 올라서(32GB 1장 약 80만 원) 64GB는 DDR4가 압도적으로 쌉니다. 국내 A/S를 원하면 GEEKOM A7 + 램 교체(약 146~158만), 성능을 원하면 GMKtec M3 Pro(i5-13500H, 12코어) 베어본 조립(약 132~147만, 한국 배송 여부 미확인)입니다.</p>
-<p><b>3순위 — 로컬 LLM을 진지하게 쓸 거라면: 맥스튜디오 M1 Max 64GB 중고 (300~320만 원)</b><br>
-로컬 LLM 속도는 메모리 대역폭이 좌우합니다. M1 Max(400GB/s)는 같은 값의 어떤 윈도우 미니PC(51~256GB/s)보다 빠릅니다. 다만 예산 상한에 걸리고, 매물이 적습니다.</p>
-<p class="small" style="color:#cdd5ee">제 선택이라면 1순위입니다. "로컬 LLM 가능성"만으로 300만 원을 쓰기보다, 서버는 싸게 사고 LLM은 클라우드로 쓰다가 정말 필요해지면 그때 맥을 사는 편이 손해가 적습니다.</p>
-</div>
+<div class="box"><b>이 페이지의 기준 (모든 표 공통)</b><ul>
+<li><b>조사일</b>: 2026-12-26 하루에 전부 다시 수집 (이전 12/21~25 값은 쓰지 않음)</li>
+<li><b>상태</b>: 새 제품만 (중고는 맨 아래 '기준 밖' 칸에 따로)</li>
+<li><b>구성</b>: 램 32GB + SSD 1TB / 램 64GB + SSD 1TB 두 가지로 통일</li>
+<li><b>가격</b>: 한국 집까지 받는 총액
+ <ul><li>국내: 다나와 최저가 (무료배송)</li>
+ <li>해외: 제조사 공식몰 달러가 × 환율 1,340.2원(12/26 하나은행 매매기준율) × 부가세 10% (컴퓨터는 관세 0%)</li>
+ <li>조립: 베어본 + 국내 최저가 램 + SSD 1TB (키오시아 EXCERIA PLUS G3 25.2만)</li></ul></li>
+<li><b>CPU 점수</b>: Geekbench 7 멀티코어, 같은 방법으로 — Geekbench 검색 결과 최근 업로드 최대 25건(Windows·Linux)의 중간값</li>
+<li><b>점수/만원</b>: 1만 원당 멀티 점수 (높을수록 가성비)</li></ul></div>
 
-<h2>용도별 한눈에 보기</h2>
-<div class="grid">
-<div class="card"><span class="tag good">서버 · 32GB</span><h3>중고 GEEKOM AE8</h3>라이젠 9 8945HS (8코어/16스레드) · DDR5 32GB/1TB<br><b>90만 원</b> (중고나라)<br><span class="small">Geekbench 7 멀티 12,128 · 110V 제품이라 어댑터 220V 지원 여부 확인 필요</span><br><a href="https://web.joongna.com/product/234845266">https://web.joongna.com/product/234845266</a></div>
-<div class="card"><span class="tag good">서버 · 32GB · 새 제품</span><h3>GEEKOM IT13</h3>인텔 i9-13900HK급 · 32GB/1TB<br><b>159만 원</b> (국내 32GB 옵션, A/S 3년)<br><span class="small">아마존 미국 32GB/2TB $999(도착 약 148만)보다 국내가 쌈</span></div>
-<div class="card"><span class="tag warn">64GB · 최저가</span><h3>DDR4 미니PC + 32GB×2</h3>GEEKOM A7(7730U) 램 교체 <b>약 146~158만</b><br>GMKtec M3 Pro(13500H) 조립 <b>약 132~147만</b><br><span class="small">서버용엔 충분, 로컬 LLM엔 느림</span></div>
-<div class="card"><span class="tag">64GB · 성능</span><h3>GMKtec EVO-X1 Pro</h3>라이젠 AI 9 HX470 · LPDDR5X 64GB(납땜)/1TB<br><b>약 218만</b> (알리, 부가세 포함)<br><span class="small">같은 CPU의 GEEKOM A9 Max 64GB 320만보다 약 100만 쌈 · EU 플러그 기본</span></div>
-<div class="card"><span class="tag bad">로컬 LLM</span><h3>맥스튜디오 M1 Max 64GB</h3>10코어 CPU · 통합 메모리 400GB/s<br><b>300~320만</b> (중고)<br><a href="https://web.joongna.com/product/235040595">https://web.joongna.com/product/235040595</a></div>
-</div>
+<h2>한 줄 결론</h2>
+<div class="box">
+<b>① 32GB로 충분하면: GMKtec M3 Pro 32GB/1TB 완성품 100.2만 원</b> — GEEKOM IT13(158.9만)보다 59만 원 싸고 CPU는 약 85%.<br>
+<b>② 64GB를 원하면: GMKtec M3 Pro 베어본 + DDR4 32GB×2 + SSD = 129.0만 원</b> — ①과 차이 <b>28.8만 원</b>. 같은 CPU에 램만 두 배.<br>
+<b>③ 국내 A/S가 꼭 필요하면: GEEKOM IT13 158.9만 원</b> (64GB 국내 정식은 287만~로 비쌈).<br>
+<b>④ 로컬 LLM까지: GMKtec EVO-X1 Pro 64GB/1TB 235.9만 원</b> (램이 빠른 LPDDR5X, 최고 점수).<br>
+<small>해외 공식몰 제품은 A/S 때 중국/홍콩으로 보내야 하고 배송비는 구매자 부담입니다.</small></div>
 
-<h2>1. 맥 (중고 맥스튜디오 · 맥미니)</h2>
-<div class="wrap"><table>
-<tr><th>모델</th><th>램</th><th>가격</th><th>GPU (Geekbench Metal)</th><th>메모</th></tr>
-<tr><td>맥스튜디오 M1 Max</td><td>32GB</td><td>185~200만 (중고)</td><td>104,569</td><td><a href="https://web.joongna.com/product/234796419">매물1</a> · <a href="https://web.joongna.com/product/235120507">매물2</a></td></tr>
-<tr><td>맥스튜디오 M1 Max</td><td>64GB</td><td>300~320만 (중고)</td><td>104,569</td><td>300만 이내 64GB 맥은 사실상 이것뿐</td></tr>
-<tr><td>맥스튜디오 M1 Ultra</td><td>64GB~</td><td>예산 초과</td><td>146,329</td><td></td></tr>
-<tr><td>맥미니 M4</td><td>16GB</td><td>113~119만 (새 제품 재고)</td><td>51,707</td><td>램 증설 불가, 서버용엔 16GB 빠듯</td></tr>
-<tr><td>맥미니 M6</td><td>32GB/512GB</td><td>251.9만 (교육 할인 231.5만)</td><td>88,878</td><td>새 제품</td></tr>
-<tr><td>해외 Back Market M1 Max</td><td>32 / 64GB</td><td>$1,321(약 200만) / $2,089(약 315만)</td><td></td><td>국내 중고와 차이 없음 → 이점 없음</td></tr>
-</table></div>
-<p class="small">맥 비교 상세 페이지: <a href="https://yunjinc.github.io/reports/mac-compare/">https://yunjinc.github.io/reports/mac-compare/</a></p>
+<h2>1. 32GB / 1TB 새 제품 (가격순)</h2>
+<div class="wrap"><table><tr><th>제품</th><th>CPU (코어/스레드)</th><th>램 방식</th><th>구매처</th><th>한국 도착 총액</th><th>GB7 멀티</th><th>점수/만원</th><th>비고</th></tr><tr class=""><td>GMKtec M5 Ultra</td><td>라이젠 7 7730U (8/16)</td><td>DDR4 슬롯 2</td><td>해외 공식몰</td><td><b>88.5만</b></td><td>6,396</td><td>72</td><td>$599.99, 무료배송</td></tr><tr class="hl"><td>GMKtec M3 Pro</td><td>i5-13500H (12/16)</td><td>DDR4 슬롯 2</td><td>해외 공식몰</td><td><b>100.2만</b></td><td>9,884</td><td>99</td><td>$679.99, 무료배송</td></tr><tr class=""><td>GEEKOM A7</td><td>라이젠 7 7730U (8/16)</td><td>DDR4 슬롯 2</td><td>국내 다나와</td><td><b>116.0만</b></td><td>6,396</td><td>55</td><td>윈도우 포함, A/S 3년</td></tr><tr class=""><td>Beelink SER9 Pro</td><td>라이젠 7 H255 (8/16)</td><td>LPDDR5X 납땜(증설 불가)</td><td>해외 공식몰</td><td><b>123.7만</b></td><td>13,129</td><td>106</td><td>$839 + 배송비 미확인</td></tr><tr class=""><td>레노버 M70q G4</td><td>i3 13세대 (4~6코어)</td><td>DDR5</td><td>국내 다나와</td><td><b>131.0만</b></td><td>4,380</td><td>33</td><td>윈도우 포함, CPU 모델 확인 필요</td></tr><tr class=""><td>GMKtec K12</td><td>라이젠 7 H255 (8/16)</td><td>DDR5 슬롯 2</td><td>해외 공식몰</td><td><b>135.6만</b></td><td>13,129</td><td>97</td><td>$919.99, 무료배송</td></tr><tr class=""><td>GMKtec K11</td><td>라이젠 9 8945HS (8/16)</td><td>DDR5 슬롯 2</td><td>해외 공식몰</td><td><b>147.4만</b></td><td>12,954</td><td>88</td><td>$999.99, 무료배송</td></tr><tr class=""><td>Beelink SER8</td><td>라이젠 7 8745HS (8/16)</td><td>DDR5 슬롯 2</td><td>해외 공식몰</td><td><b>157.6만</b></td><td>11,525</td><td>73</td><td>$1,069 + 배송비 미확인</td></tr><tr class="hl"><td>GEEKOM IT13</td><td>i9-13900HK (14/20)</td><td>DDR4 슬롯 2</td><td>국내 다나와</td><td><b>158.9만</b></td><td>11,621</td><td>73</td><td>윈도우 포함, A/S 3년</td></tr><tr class=""><td>ASUS NUC 14 Pro</td><td>울트라 5 125H (14/18)</td><td>DDR5 슬롯 2</td><td>국내 다나와</td><td><b>186.0만</b></td><td>7,705</td><td>41</td><td>A/S 국내</td></tr><tr class=""><td>GEEKOM A9 MAX</td><td>라이젠 AI 9 HX470 (12/24)</td><td>DDR5 슬롯 2</td><td>국내 다나와</td><td><b>233.9만</b></td><td>15,553</td><td>66</td><td>A/S 3년</td></tr><tr class=""><td>Mac mini M6</td><td>M6 (12코어)</td><td>통합 메모리(증설 불가)</td><td>애플 공식</td><td><b>302.9만</b></td><td>—</td><td>—</td><td>32GB/1TB 구성, 예산 초과</td></tr></table></div>
+<small>레노버 M70q G4는 다나와에 'i3 13세대'로만 표시되어 i3-1315U 점수로 넣었습니다(확인 필요). Mac mini M6는 Geekbench 7 결과를 같은 방법으로 찾지 않아 점수 없음.</small>
 
-<h2>2. 윈도우 미니PC — 32GB 완성품</h2>
-<div class="wrap"><table>
-<tr><th>모델</th><th>사양</th><th>가격</th><th>어디서</th></tr>
-<tr><td>GEEKOM AE8 (중고)</td><td>8945HS · 32GB/1TB</td><td>90만</td><td>중고나라</td></tr>
-<tr><td>GEEKOM A8 Max (중고)</td><td>8945HS · 32GB/2TB</td><td>115만</td><td><a href="https://web.joongna.com/product/227074641">중고나라</a> (새 제품 187만)</td></tr>
-<tr><td>Minisforum NAB6 Lite</td><td>i5-12600H · DDR4 32GB/512GB</td><td>$607 (약 92만)</td><td>아마존 미국</td></tr>
-<tr><td>GEEKOM A7</td><td>7730U · 32GB/500GB</td><td>$699 (약 105만)</td><td>아마존 미국</td></tr>
-<tr><td>Minisforum NAB9S</td><td>i9-13900HK · 32GB/1TB</td><td>$775 (약 116만)</td><td>아마존 미국</td></tr>
-<tr><td>GEEKOM IT13</td><td>32GB/1TB</td><td>159만 (32GB 옵션)</td><td>국내 새 제품</td></tr>
-<tr><td>Minisforum UM870 Slim</td><td>8745H · 32GB/1TB</td><td>$919 (약 133만)</td><td>아마존 미국</td></tr>
-<tr><td>GMKtec M5 Ultra</td><td>7730U · DDR4 32GB/1TB</td><td>65~85만 (12/21)</td><td>알리</td></tr>
-</table></div>
-<p class="small">해외 도착가 = 현지가 + 부가세 10% (관세 0%) + 아마존 배송비 약 2만. 환율 1달러 1,333원. 32GB급은 해외와 국내 차이가 10~15만 원뿐이라 국내 A/S를 감안하면 국내/중고가 낫습니다.</p>
+<h2>2. 64GB / 1TB 새 제품 (가격순)</h2>
+<div class="wrap"><table><tr><th>제품</th><th>CPU</th><th>램</th><th>한국 도착 총액</th><th>GB7 멀티</th><th>점수/만원</th><th>계산 / 비고</th></tr><tr class="hl"><td>GMKtec M3 Pro 조립</td><td>i5-13500H</td><td>DDR4 32GB×2</td><td><b>129.0만</b></td><td>9,884</td><td>77</td><td>베어본 $329.99(48.6만) + 램 55.2 + SSD 25.2</td></tr><tr class=""><td>GMKtec M5 Ultra 조립</td><td>라이젠 7 7730U</td><td>DDR4 32GB×2</td><td><b>130.5만</b></td><td>6,396</td><td>49</td><td>베어본 $339.99(50.1만) + 램 + SSD</td></tr><tr class=""><td>GEEKOM A7 + 램·SSD 교체</td><td>라이젠 7 7730U</td><td>DDR4 32GB×2</td><td><b>170.5만</b></td><td>6,396</td><td>38</td><td>국내 16GB/512GB 90.1만 + 램 + SSD (원래 램·SSD 남음)</td></tr><tr class=""><td>GMKtec K12 조립</td><td>라이젠 7 H255</td><td>DDR5 32GB×2</td><td><b>219.8만</b></td><td>13,129</td><td>60</td><td>베어본 $359.99(53.1만) + 램 141.5 + SSD</td></tr><tr class="hl"><td>GMKtec EVO-X1 Pro</td><td>라이젠 AI 9 HX470</td><td>LPDDR5X 납땜</td><td><b>235.9만</b></td><td>15,553</td><td>66</td><td>$1,599.99 완성품, 무료배송, LLM에 유리(약 120GB/s)</td></tr><tr class=""><td>Beelink SER9 MAX</td><td>라이젠 7 H255</td><td>DDR5</td><td><b>250.5만</b></td><td>13,129</td><td>52</td><td>$1,699 + 배송비 미확인</td></tr><tr class=""><td>GEEKOM A9 MAX 조립</td><td>라이젠 AI 9 HX470</td><td>DDR5 32GB×2</td><td><b>280.1만</b></td><td>15,553</td><td>56</td><td>국내 베어본 113.4만 + 램 + SSD</td></tr><tr class=""><td>ASUS NUC 14 Pro</td><td>울트라 5 125H</td><td>DDR5</td><td><b>287.0만</b></td><td>7,705</td><td>27</td><td>국내 다나와 완성품</td></tr><tr class=""><td>GEEKOM A9 MAX</td><td>라이젠 AI 9 HX470</td><td>DDR5</td><td><b>319.6만</b></td><td>15,553</td><td>49</td><td>국내 다나와 64GB/1TB 옵션, 예산 초과</td></tr></table></div>
+<small>DDR4 기종(M3 Pro·M5 Ultra·A7)은 최대 64GB, 대역폭 약 51GB/s라 LLM에는 느립니다. 서버용으로는 문제없습니다.</small>
 
-<h2>3. 64GB 선택지 비교</h2>
-<div class="wrap"><table>
-<tr><th>구성</th><th>램 종류</th><th>가격</th><th>판단</th></tr>
-<tr><td>GMKtec M5S(5400U) 조립</td><td>DDR4</td><td>약 128~143만</td><td><span class="tag bad">비추천</span>4코어라 세션 여러 개엔 빠듯</td></tr>
-<tr><td>GMKtec M3 Pro(13500H) 조립</td><td>DDR4</td><td>약 132~147만*</td><td><span class="tag good">가성비</span>12코어, *공식몰 $329.99 기준·한국 배송 미확인</td></tr>
-<tr><td>GEEKOM A7(7730U) + 32GB×2 교체</td><td>DDR4</td><td>약 146~158만</td><td><span class="tag good">안전</span>국내 A/S, 기존 16GB 램 되팔기 가능</td></tr>
-<tr><td>GMKtec M5 Ultra(7730U) 조립</td><td>DDR4</td><td>약 157~172만</td><td>알리 베어본 기준</td></tr>
-<tr><td>GEEKOM A5 64GB 완성품</td><td>DDR4</td><td>170~181만</td><td>국내</td></tr>
-<tr><td>GMKtec EVO-X1 Pro (HX470)</td><td>LPDDR5X 납땜</td><td>약 218만</td><td><span class="tag">성능</span>알리</td></tr>
-<tr><td>DDR5 베어본 + 64GB 조립</td><td>DDR5</td><td>217~344만</td><td><span class="tag bad">비쌈</span>DDR5 램 값 때문에 완성품보다 비싸거나 같음</td></tr>
-<tr><td>GEEKOM A9 Max 64GB</td><td>DDR5</td><td>320만</td><td>예산 초과</td></tr>
-<tr><td>AI Max+ 395 미니PC (EVO-X2 등)</td><td>LPDDR5X 256GB/s</td><td>약 327~365만</td><td>예산 초과, M1 Max보다 느림</td></tr>
-<tr><td>맥스튜디오 M1 Max 64GB (중고)</td><td>통합 400GB/s</td><td>300~320만</td><td><span class="tag">로컬 LLM</span></td></tr>
-</table></div>
-<p class="small">조립 = 베어본 + 국내 램 + SSD 1TB(28~31만). 알리 베어본엔 부가세 10% 포함.</p>
+<h2>3. 32GB → 64GB로 가면 얼마 더?</h2>
+<table><tr><th>같은 기종</th><th>32GB/1TB</th><th>64GB/1TB</th><th>차이</th></tr>
+<tr class="hl"><td>GMKtec M3 Pro (i5-13500H)</td><td>100.2만 (완성품)</td><td>129.0만 (조립)</td><td><b>+28.8만</b></td></tr>
+<tr><td>GMKtec M5 Ultra (7730U)</td><td>88.5만</td><td>130.5만</td><td>+42.0만</td></tr>
+<tr><td>GEEKOM A7 (7730U, 국내)</td><td>116.0만</td><td>170.5만</td><td>+54.5만</td></tr>
+<tr><td>GMKtec K12 (H255, DDR5)</td><td>135.6만</td><td>219.8만</td><td>+84.2만</td></tr></table>
+<small>DDR5 기종은 램 값이 DDR4의 2.5배라 64GB 차이가 큽니다.</small>
 
-<h2>4. DDR4 베어본 사양 · CPU 점수</h2>
-<div class="wrap"><table>
-<tr><th>모델</th><th>CPU</th><th>코어/스레드</th><th>램 (공식 사양)</th><th>GB7 싱글</th><th>GB7 멀티</th><th>베어본 가격</th></tr>
-<tr><td>GMKtec M5S</td><td>라이젠 3 5400U</td><td>4/8</td><td>DDR4-3200 · 2슬롯 · 최대 64GB</td><td>1,450</td><td>4,422</td><td>공식몰 $269.99 / 알리 40.2만</td></tr>
-<tr><td>GMKtec M5 Ultra</td><td>라이젠 7 7730U</td><td>8/16</td><td>DDR4-3200 · 2슬롯 · 최대 64GB</td><td>1,558</td><td>6,747</td><td>공식몰 $339.99</td></tr>
-<tr><td>GMKtec M5 Plus</td><td>라이젠 7 5825U</td><td>8/16</td><td>DDR4-3200 · 2슬롯 · 최대 64GB</td><td>1,608</td><td>7,207</td><td>공식몰 $239.99(품절) / 알리 63.2만</td></tr>
-<tr><td>GMKtec M3 Pro</td><td>인텔 i5-13500H</td><td>12/16</td><td>DDR4-3200 · 2슬롯 · 최대 64GB</td><td>약 2,090*</td><td>약 9,840*</td><td>공식몰 $329.99 / 알리 72.1만</td></tr>
-<tr><td>GEEKOM A7</td><td>라이젠 7 7730U</td><td>8/16</td><td>DDR4 듀얼채널 · 최대 64GB</td><td>1,558</td><td>6,747</td><td>국내 16GB/512GB 90.1만</td></tr>
-<tr><td colspan="7" class="small">참고 (DDR5 기종): 8945HS 2,100 / 12,128 · 7940HS 2,130 / 12,242 · HX370 2,351 / 15,056 · AI Max+ 395 2,446 / 21,250</td></tr>
-</table></div>
-<p class="small">점수 출처: Geekbench 7 프로세서 차트 <a href="https://browser.geekbench.com/processor-benchmarks">https://browser.geekbench.com/processor-benchmarks</a> · *i5-13500H는 차트에 없어 12/22~25 윈도우·리눅스 실측 9건의 중간값.</p>
+<h2>4. 부품 가격 (다나와 최저가, 12/26)</h2>
+<table><tr><th>부품</th><th>가격</th></tr>
+<tr><td>DDR4-3200 노트북용 16GB×2 (PUSKILL 세트)</td><td>26.1만</td></tr>
+<tr><td>DDR4-3200 노트북용 32GB 1장 / ×2</td><td>27.6만 / 55.2만</td></tr>
+<tr><td>DDR5-5600 노트북용 16GB 1장 / ×2</td><td>34.1만 / 68.2만</td></tr>
+<tr><td>DDR5-5600 노트북용 32GB 1장 / ×2</td><td>70.8만 / 141.5만</td></tr>
+<tr><td>NVMe SSD 1TB (키오시아 EXCERIA PLUS G3)</td><td>25.2만</td></tr></table>
+<small>최저가 판매처 기준이며 삼성·SK 정품은 장당 수만 원 더 비쌉니다.</small>
 
-<h2>5. 램 이야기</h2>
-<div class="grid">
-<div class="card"><h3>램 가격 (12/26 다나와)</h3>
-DDR4-3200 32GB: <b>28~34만</b><br>DDR4 64GB(32×2): <b>56~68만</b><br>DDR5-5600 32GB: <b>74~84만</b><br>DDR5 64GB(32×2): <b>148~168만</b> (아마존 키트 $999~1,180)<br><span class="small">알리 램은 국내보다 싸지 않고 정품 여부 확인이 어려움 → 국내 구매 권장</span></div>
-<div class="card"><h3>DDR4 vs DDR5</h3>
-대역폭: DDR4 약 51GB/s · DDR5 약 90GB/s (이론값)<br>서버 작업: 차이 작음 (CPU 세대 차이가 더 큼)<br>로컬 LLM(20GB 모델) 이론상 최대: DDR4 약 2.5 · DDR5 약 4.5 · M1 Max 약 20 토큰/초<br><span class="small">DDR4 기종에 DDR5를 끼울 수 없고, 그 반대도 마찬가지</span></div>
-<div class="card"><h3>64GB 한 장짜리?</h3>
-DDR4 노트북용: <b>없음</b> (전부 32GB×2 키트)<br>DDR5 노트북용: 있음(Crucial 등), 판매처는 확인 못 함<br><span class="small">위 베어본은 최대 64GB라 한 장으로 사도 이득이 없고, 싱글채널이면 속도가 절반 → 32GB×2가 정답</span></div>
-</div>
+<h2>5. 해외 공식몰 배송 조건</h2>
+<table><tr><th>공식몰</th><th>한국 배송</th><th>배송비</th><th>세금</th></tr>
+<tr><td>GMKtec (gmktec.com)</td><td>가능 (중국 발송, 3~10일)</td><td>일반 무료</td><td>부가세 본인 부담 (개인통관고유부호 필요)</td></tr>
+<tr><td>Beelink (bee-link.com)</td><td>가능 (중국 발송, 5~7영업일)</td><td>확인 못 함 (결제 화면에 표시)</td><td>부가세 본인 부담 (DDU)</td></tr>
+<tr><td>Minisforum (store.minisforum.com)</td><td>가능 (홍콩 창고)</td><td>결제 화면에 표시</td><td>본인 부담</td></tr></table>
+<small>Minisforum은 12/26 한국 접속 기준 UM890 Pro·AI X1 Pro 등 전 구성이 '구매 불가'로 나와 표에서 뺐습니다 (참고: UM890 Pro 32GB/1TB $1,039 → 153.1만, AI X1 Pro-470 64GB/1TB $1,759 → 259.3만).</small>
 
-<h2>6. 해외 · 중국 구매 메모</h2>
-<div class="card small">
-<ul>
-<li>아마존 미국: 32GB급이 국내보다 10~15만 원 쌈 (GEEKOM A7 약 105만, NAB6 Lite 약 92만). 64GB는 아마존 검색 일부가 로드되지 않음.</li>
-<li>알리: 검색 목록 가격은 베어본·최소 옵션 가격이라 상품 페이지에서 옵션을 눌러 확인한 값만 사용. 기본 EU 플러그.</li>
-<li>JD: GEEKOM 0건. 타오바오·시엔위는 로그인 창 때문에 확인 못 함.</li>
-<li>GEEKOM 해외 구매품의 3년 보증 적용 여부는 확인 못 함.</li>
-</ul></div>
+<h2>6. 기준 밖 참고 (같은 기준 아님)</h2>
+<ul><li><b>중고</b> (12/21~25 조사, 재확인 안 함): GEEKOM AE8 32GB/1TB 90만, 맥 M1 Max 64GB 300~320만 — 가장 싸거나 LLM에 강하지만 새 제품 기준과 비교 불가.</li>
+<li>GMKtec M5S(라이젠 3 5400U, 4코어): 서버용으로 약해서 제외.</li>
+<li>GMKtec K8 Plus(8845HS): 12/26 공식몰 32GB·64GB 구성 품절.</li></ul>
 
-<h2>7. 확인하지 못한 것</h2>
-<div class="card small"><ul>
-<li>GMKtec 공식몰의 한국 배송 여부와 배송비 (M3 Pro 조립가 계산의 전제)</li>
-<li>DDR4 베어본에 32GB×2를 실제로 꽂았을 때의 안정성 (공식 사양의 "최대 64GB"만 근거)</li>
-<li>GEEKOM A7의 기본 램 구성(8GB×2인지)과 슬롯 수 표기</li>
-<li>알리 할인가(EVO-X1 Pro 198만 등)가 실제 결제가인지, 위안화 환율(1위안 약 200원 가정)</li>
-<li>메모리 대역폭·토큰 속도는 이론값이며 직접 측정하지 않음</li>
-</ul></div>
+<h2>7. 확인 못 한 것 / 한계</h2>
+<ul><li>Beelink·Minisforum의 한국 배송비 (결제 화면에서만 나옴)</li>
+<li>레노버 M70q G4의 정확한 CPU 모델</li>
+<li>해외 공식몰 가격은 할인 행사가라 바뀔 수 있음 (GMKtec은 '곧 가격 인상' 배너)</li>
+<li>Geekbench 점수는 사용자 업로드 중간값이라 실제 기기·쿨링에 따라 ±10% 차이 가능</li>
+<li>직접 써 본 테스트 없음</li></ul>
 
-<p class="small">조사: Hermes (ego 브라우저로 다나와·중고나라·번개장터·당근·아마존·알리·JD·GMKtec/GEEKOM 공식몰·Geekbench 확인) · 작성 2026-12-26</p>
-</main></body></html>
+<h2>출처</h2>
+<ul><li>다나와 검색: https://search.danawa.com/dsearch.php?query=GEEKOM+IT13 (각 제품명으로 검색)</li>
+<li>GMKtec 공식몰: https://www.gmktec.com/</li><li>Beelink 공식몰: https://www.bee-link.com/</li><li>Minisforum 공식몰: https://store.minisforum.com/</li>
+<li>애플 Mac mini: https://www.apple.com/kr/shop/buy-mac/mac-mini</li>
+<li>Geekbench 검색: https://browser.geekbench.com/</li><li>환율: https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW</li></ul>
+<p><small>이전 버전(기준이 섞인 페이지)은 GitHub 기록에 남아 있습니다.</small></p>
+</body></html>
